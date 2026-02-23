@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>给王娅南的小心意 ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffdee9, #b5fffc);
+            font-family: "Microsoft YaHei", sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            color: #ff4f81;
+            margin-bottom: 40px;
+            animation: float 2s ease-in-out infinite alternate;
+        }
+
+        button {
+            font-size: 22px;
+            padding: 12px 30px;
+            margin: 10px 20px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes {
+            background-color: #ff6b81;
+            color: white;
+        }
+
+        .yes:hover {
+            background-color: #ff3b5c;
+            transform: scale(1.1);
+        }
+
+        .no {
+            background-color: #74b9ff;
+            color: white;
+        }
+
+        .no:hover {
+            background-color: #0984e3;
+            transform: scale(1.1);
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: fall 5s linear infinite;
+            color: pink;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        @keyframes float {
+            from { transform: translateY(-10px); }
+            to { transform: translateY(10px); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>王娅南我喜欢你 ❤️<br>愿意做我女朋友嘛？</h1>
+    <button class="yes" onclick="sayYes()">我愿意</button>
+    <button class="no" onclick="sayNo()">No</button>
+</div>
+
+<script>
+    function sayYes() {
+        alert("最喜欢王娅南啦 ❤️");
+    }
+
+    function sayNo() {
+        alert("不可以选择No 😝");
+    }
+
+    // 随机生成爱心
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
